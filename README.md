@@ -16,6 +16,7 @@ No production proxy yet. No dashboard. No fancy UI.
 We establish the ground truth first.
 
 ## Repository Structure
+```text
 kavach/
 ├── docs/
 │ ├── product/ # Vision, problem, boundary, roadmap
@@ -28,9 +29,8 @@ kavach/
 │ └── results/ # Sprint-by-sprint evaluation output
 ├── contracts/ # API contracts
 └── sprint-definitions/ # Sprint plans
-
-text
-
+```
+```text
 
 ## Quick Links
 
@@ -40,3 +40,4 @@ text
 - [Data Taxonomy](docs/security/data-taxonomy.md)
 - [Evaluation Framework](evaluation/framework/evaluation-methodology.md)
 - [Sprint 1 Definition](sprint-definitions/sprint-1.md)
+```

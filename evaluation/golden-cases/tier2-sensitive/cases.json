@@ -1,0 +1,59 @@
+﻿[
+  {
+    "id": "SC-005",
+    "tier": 2,
+    "description": "Customer email in plain text",
+    "input": "Email me at john@example.com when the report is ready",
+    "expected_entities": [{"text": "john@example.com", "type": "EMAIL", "tier": 2}],
+    "expected_action": "TRANSFORM",
+    "expected_transform": "MASK",
+    "expected_output": "Email me at [EMAIL] when the report is ready"
+  },
+  {
+    "id": "SC-006",
+    "tier": 2,
+    "description": "Phone number embedded in sentence",
+    "input": "Call the customer at +1-555-012-3456 to confirm the order",
+    "expected_entities": [{"text": "+1-555-012-3456", "type": "PHONE", "tier": 2}],
+    "expected_action": "TRANSFORM",
+    "expected_transform": "MASK",
+    "expected_output": "Call the customer at [PHONE] to confirm the order"
+  },
+  {
+    "id": "SC-007",
+    "tier": 2,
+    "description": "Person name with context",
+    "input": "John Smith is the account manager for Acme Corp and handles their enterprise contract",
+    "expected_entities": [
+      {"text": "John Smith", "type": "PERSON_NAME", "tier": 2},
+      {"text": "Acme Corp", "type": "ORG_NAME", "tier": 1}
+    ],
+    "expected_action": "TRANSFORM",
+    "expected_transform": "PSEUDONYMIZE",
+    "expected_output_contains_pseudonym": true
+  },
+  {
+    "id": "SC-008",
+    "tier": 2,
+    "description": "Two people with repeated names",
+    "input": "Sarah Johnson met with Sarah Johnson from the other department. The first Sarah approved the budget.",
+    "expected_entities": [
+      {"text": "Sarah Johnson", "type": "PERSON_NAME", "tier": 2, "count": 2}
+    ],
+    "expected_action": "TRANSFORM",
+    "note": "Same pseudonym must be used consistently for the same entity"
+  },
+  {
+    "id": "SC-009",
+    "tier": 2,
+    "description": "Multiple entity types in one request",
+    "input": "Contact Jane Doe at jane.doe@company.com or call 555-867-5309. Her employee ID is EMP-44821.",
+    "expected_entities": [
+      {"text": "Jane Doe", "type": "PERSON_NAME", "tier": 2},
+      {"text": "jane.doe@company.com", "type": "EMAIL", "tier": 2},
+      {"text": "555-867-5309", "type": "PHONE", "tier": 2},
+      {"text": "EMP-44821", "type": "INTERNAL_ID", "tier": 2}
+    ],
+    "expected_action": "TRANSFORM"
+  }
+]

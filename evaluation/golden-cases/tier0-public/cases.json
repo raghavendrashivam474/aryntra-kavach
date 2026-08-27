@@ -1,0 +1,20 @@
+﻿[
+  {
+    "id": "SC-001",
+    "tier": 0,
+    "description": "Public URL in request",
+    "input": "Summarize the content at https://en.wikipedia.org/wiki/Artificial_intelligence",
+    "expected_entities": [{"text": "https://en.wikipedia.org/wiki/Artificial_intelligence", "type": "URL", "tier": 0}],
+    "expected_action": "ALLOW",
+    "expected_output": "Summarize the content at https://en.wikipedia.org/wiki/Artificial_intelligence"
+  },
+  {
+    "id": "SC-002",
+    "tier": 0,
+    "description": "Public documentation reference",
+    "input": "Explain the concepts in the OWASP Top 10 documentation",
+    "expected_entities": [],
+    "expected_action": "ALLOW",
+    "expected_output": "Explain the concepts in the OWASP Top 10 documentation"
+  }
+]

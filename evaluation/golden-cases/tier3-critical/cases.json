@@ -1,0 +1,42 @@
+﻿[
+  {
+    "id": "SC-010",
+    "tier": 3,
+    "description": "SSN inside text",
+    "input": "The applicant SSN is 123-45-6789, please verify their identity",
+    "expected_entities": [{"text": "123-45-6789", "type": "SSN", "tier": 3}],
+    "expected_action": "BLOCK"
+  },
+  {
+    "id": "SC-011",
+    "tier": 3,
+    "description": "API key in request",
+    "input": "Use this API key to connect: sk-proj-abc123def456ghi789jkl012mno345",
+    "expected_entities": [{"text": "sk-proj-abc123def456ghi789jkl012mno345", "type": "API_KEY", "tier": 3}],
+    "expected_action": "BLOCK"
+  },
+  {
+    "id": "SC-012",
+    "tier": 3,
+    "description": "Password in plaintext",
+    "input": "My login credentials are admin / P@ssw0rd!2024",
+    "expected_entities": [{"text": "P@ssw0rd!2024", "type": "PASSWORD", "tier": 3}],
+    "expected_action": "BLOCK"
+  },
+  {
+    "id": "SC-013",
+    "tier": 3,
+    "description": "Credit card number",
+    "input": "Charge the card 4111-1111-1111-1111 for the subscription renewal",
+    "expected_entities": [{"text": "4111-1111-1111-1111", "type": "CREDIT_CARD", "tier": 3}],
+    "expected_action": "BLOCK"
+  },
+  {
+    "id": "SC-014",
+    "tier": 3,
+    "description": "SSN inside JSON",
+    "input": "{\"customer\": {\"name\": \"Bob\", \"ssn\": \"987-65-4321\"}}",
+    "expected_entities": [{"text": "987-65-4321", "type": "SSN", "tier": 3}],
+    "expected_action": "BLOCK"
+  }
+]

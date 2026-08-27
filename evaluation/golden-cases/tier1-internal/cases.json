@@ -1,0 +1,20 @@
+﻿[
+  {
+    "id": "SC-003",
+    "tier": 1,
+    "description": "Internal project name",
+    "input": "Generate a status update for Project Falcon based on these notes",
+    "expected_entities": [{"text": "Project Falcon", "type": "PROJECT_NAME", "tier": 1}],
+    "expected_action": "ALLOW",
+    "expected_output": "Generate a status update for Project Falcon based on these notes"
+  },
+  {
+    "id": "SC-004",
+    "tier": 1,
+    "description": "Internal org name",
+    "input": "Draft an email to the Aryntra engineering team about the Q3 roadmap",
+    "expected_entities": [{"text": "Aryntra", "type": "ORG_NAME", "tier": 1}],
+    "expected_action": "ALLOW",
+    "expected_output": "Draft an email to the Aryntra engineering team about the Q3 roadmap"
+  }
+]

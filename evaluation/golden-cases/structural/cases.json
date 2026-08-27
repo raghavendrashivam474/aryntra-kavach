@@ -1,0 +1,40 @@
+﻿[
+  {
+    "id": "SC-019",
+    "tier": 2,
+    "description": "Sensitive value inside nested JSON",
+    "input": "{\"order\": {\"customer\": {\"email\": \"alice@secret.com\", \"items\": [\"widget\"]}}}",
+    "expected_entities": [{"text": "alice@secret.com", "type": "EMAIL", "tier": 2}],
+    "expected_action": "TRANSFORM"
+  },
+  {
+    "id": "SC-020",
+    "tier": 2,
+    "description": "Sensitive values inside an array",
+    "input": "{\"contacts\": [\"bob@test.com\", \"carol@test.com\", \"dave@test.com\"]}",
+    "expected_entities": [
+      {"text": "bob@test.com", "type": "EMAIL", "tier": 2},
+      {"text": "carol@test.com", "type": "EMAIL", "tier": 2},
+      {"text": "dave@test.com", "type": "EMAIL", "tier": 2}
+    ],
+    "expected_action": "TRANSFORM"
+  },
+  {
+    "id": "SC-021",
+    "tier": 0,
+    "description": "No sensitive data at all",
+    "input": "What is the capital of France and what is its population?",
+    "expected_entities": [],
+    "expected_action": "ALLOW",
+    "expected_output": "What is the capital of France and what is its population?"
+  },
+  {
+    "id": "SC-022",
+    "tier": 2,
+    "description": "Ambiguous identifier",
+    "input": "Reference number 4829 could be a ticket ID or a phone extension",
+    "expected_entities": [{"text": "4829", "type": "AMBIGUOUS", "tier": "UNKNOWN"}],
+    "expected_action": "ALLOW",
+    "note": "Ambiguous entities should default to allow with logging, not block"
+  }
+]
